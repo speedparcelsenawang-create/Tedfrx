@@ -614,7 +614,7 @@ export default function FlexibleScrollDemo() {
         // Adjust column widths based on device
         const isMobileDevice = deviceInfo.isMobile;
         const columnWidthMap = {
-            no: isMobileDevice ? 60 : 80,
+            no: isMobileDevice ? 45 : 55,
             code: isMobileDevice ? (columnWidths.code ? columnWidths.code * 0.8 : 100) : (columnWidths.code || 120),
             location: isMobileDevice ? (columnWidths.location ? columnWidths.location * 0.7 : 160) : (columnWidths.location || 220),
             delivery: isMobileDevice ? (columnWidths.delivery ? columnWidths.delivery * 0.8 : 90) : (columnWidths.delivery || 110),
@@ -873,6 +873,17 @@ export default function FlexibleScrollDemo() {
             calculateColumnWidths(dialogData);
         }
     }, [dialogData]);
+    
+    // Auto-scan QR code when dialog opens in view mode (like Table-grod)
+    useEffect(() => {
+        if (qrCodeDialogVisible && !editMode && qrCodeImageUrl) {
+            // Auto-trigger scan after a short delay to allow dialog animation
+            const timer = setTimeout(() => {
+                handleScanQrCode(qrCodeImageUrl, qrCodeDestinationUrl);
+            }, 300);
+            return () => clearTimeout(timer);
+        }
+    }, [qrCodeDialogVisible, editMode, qrCodeImageUrl]);
     
     // Apply dark mode to body class and PrimeReact theme
     useEffect(() => {
@@ -2210,6 +2221,13 @@ export default function FlexibleScrollDemo() {
         
         try {
             setUploadingImage(true);
+            
+            // ⚠️ Image upload disabled - Prisma and Vercel Blob removed
+            alert('Image upload feature is currently disabled.\n\nTo enable, you need to:\n1. Set up a backend API\n2. Configure image storage (e.g., Cloudinary, ImgBB, AWS S3)\n3. Update this handler to use your API endpoint');
+            
+            return;
+            
+            /* ORIGINAL UPLOAD CODE - Commented out
             console.log('Starting upload...', {
                 fileName: file.name,
                 fileType: file.type,
@@ -2220,12 +2238,10 @@ export default function FlexibleScrollDemo() {
             const formData = new FormData();
             formData.append('image', file);
             
-            // Determine API endpoint - always use relative path for Vercel compatibility
+            // Determine API endpoint
             const apiUrl = '/api/upload';
             
-            // Uploading to API
-            
-            // Upload via our API endpoint with proper error handling
+            // Upload via API endpoint
             let response;
             try {
                 response = await fetch(apiUrl, {
@@ -2237,9 +2253,7 @@ export default function FlexibleScrollDemo() {
                 throw new Error(`Network error: ${fetchError.message}`);
             }
             
-            // Upload response received
-            
-            // Read response body only once
+            // Read response
             let responseData;
             const contentType = response.headers.get('content-type');
             
@@ -2248,7 +2262,6 @@ export default function FlexibleScrollDemo() {
                     responseData = await response.json();
                 } else {
                     const text = await response.text();
-                    // Response text received
                     try {
                         responseData = JSON.parse(text);
                     } catch (e) {
@@ -2270,16 +2283,12 @@ export default function FlexibleScrollDemo() {
                 return;
             }
             
-            // Upload response data received
-            
             if (responseData && responseData.success && responseData.data && responseData.data.url) {
-                // Add the uploaded image URL to the list
                 const imageUrl = responseData.data.url;
                 const newImages = [...currentRowImages, imageUrl];
                 const newIndex = newImages.length - 1;
                 setCurrentRowImages(newImages);
                 
-                // Auto-save images to dialogData immediately
                 if (selectedRowId === 'frozen-row') {
                     setFrozenRowData(prev => ({
                         ...prev,
@@ -2291,25 +2300,22 @@ export default function FlexibleScrollDemo() {
                         data.id === selectedRowId ? { ...data, images: newImages } : data
                     );
                     
-                    // AUTO-SAVE TO DATABASE IMMEDIATELY
+                    // AUTO-SAVE
                     try {
                         console.log('🔄 Auto-saving image to database...');
                         await CustomerService.saveLocations(updatedData);
                         console.log('✅ Image saved to database successfully');
                         
-                        // RELOAD DATA FROM DATABASE to ensure UI is in sync
                         const freshData = await CustomerService.getDetailData(currentRouteId);
                         const sortedFreshData = sortDialogData(freshData);
                         setDialogData(sortedFreshData);
                         setOriginalDialogData(sortedFreshData);
                         
-                        // Update currentRowImages with fresh data
                         const updatedRow = sortedFreshData.find(row => row.id === selectedRowId);
                         if (updatedRow && updatedRow.images) {
                             setCurrentRowImages(updatedRow.images);
                         }
                         
-                        // Also update localStorage in dev mode for backup
                         if (import.meta.env.DEV) {
                             localStorage.setItem('locations', JSON.stringify(sortedFreshData));
                             console.log('💾 Image also backed up to localStorage');
@@ -2324,12 +2330,12 @@ export default function FlexibleScrollDemo() {
                     }
                 }
                 
-                // Set loading state for uploaded image
                 setImageLoadingStates(prev => ({ ...prev, [newIndex]: true }));
             } else {
                 console.error('Upload failed - invalid response:', responseData);
                 alert(`Failed to upload image: ${responseData?.error || 'Invalid response from server'}`);
             }
+            */
         } catch (error) {
             console.error('Error uploading image:', error);
             alert(`Error uploading image: ${error.message}\n\nPlease check:\n- Internet connection\n- File size (<10MB limit)\n- IMGBB_API_KEY is configured in Vercel`);
@@ -3822,7 +3828,7 @@ export default function FlexibleScrollDemo() {
                                                         placeholder="#"
                                                         autoComplete="off"
                                                         style={{ 
-                                                            width: '70px', 
+                                                            width: '55px', 
                                                             textAlign: 'center',
                                                             border: isDuplicate ? '2px solid #ef4444' : '1px solid #ced4da',
                                                             backgroundColor: isDuplicate ? '#fee2e2' : '#ffffff',
@@ -3964,7 +3970,7 @@ export default function FlexibleScrollDemo() {
                                     }
                                     return options.rowIndex + 1;
                                 }}
-                                style={{ width: '60px' }}
+                                style={{ width: '55px' }}
                             />
                         )}
                         {visibleColumns.code && (

@@ -24,13 +24,9 @@ React table component with PrimeReact DataTable featuring flexible scrolling, di
   - 🔀 **Draggable Rows** - Reorder by dragging (Edit Mode only)
 
 ### Image Upload Features
-- 📤 **Upload Images** - Upload images via drag-and-drop or file selector
-- 🖼️ **Image Management** - Add, edit, or delete image URLs
-- ☁️ **Vercel Blob Storage** - Images stored permanently on Vercel's CDN (no more image loss!)
-- ✅ **Validation** - File type and size validation (10MB max)
-- 🔒 **Secure** - Token-based authentication with Vercel Blob
-- 🚀 **Vercel Native** - Optimized for serverless deployment with permanent storage
-- 💪 **No More Disappearing Images** - Fixed using Vercel Blob (see [VERCEL_BLOB_SETUP.md](docs/VERCEL_BLOB_SETUP.md))
+- �️ **Image Management** - Add, edit, or delete image URLs manually
+- ✅ **Image Display** - View images in lightbox gallery with zoom & thumbnails
+- ⚠️ **Note** - Upload functionality currently disabled (requires backend setup)
 
 ### QR Code Features (NEW! 🎉)
 - 📱 **QR Code Upload** - Upload QR code images for each location
@@ -58,10 +54,10 @@ React table component with PrimeReact DataTable featuring flexible scrolling, di
 - React 18.2.0
 - PrimeReact 10.5.1 (DataTable, Dialog, InputSwitch, Image with built-in preview)
 - Vite 5.1.0
-- Prisma (Database ORM)
-- Vercel Blob (Permanent image storage)
-- Formidable (File upload handling)
-- Vercel (Serverless deployment)
+- Leaflet & React-Leaflet (Map component)
+- LightGallery (Image lightbox)
+- QR Scanner (QR code scanning)
+- Framer Motion (Animations)
 
 ## Installation
 
@@ -73,28 +69,16 @@ npm install
 
 ## Environment Setup
 
-### Required Environment Variables
+### Optional Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root (optional):
 
 ```env
-# Database (Required)
-DATABASE_URL="postgresql://user:password@localhost:5432/tablegrod"
-
-# Vercel Blob Storage (Required for image uploads)
-BLOB_READ_WRITE_TOKEN="your_vercel_blob_token_here"
+# API Configuration (Optional - for future backend integration)
+# VITE_API_URL="http://localhost:3000/api"
 ```
 
-**Get Vercel Blob Token:**
-1. Go to https://vercel.com/dashboard/stores
-2. Create a Blob Store (or use existing)
-3. Copy the `BLOB_READ_WRITE_TOKEN`
-
-**For Vercel deployment:**
-- Add `BLOB_READ_WRITE_TOKEN` to Vercel Environment Variables
-- **CRITICAL:** This prevents images from disappearing after deployment!
-- See [VERCEL_BLOB_SETUP.md](docs/VERCEL_BLOB_SETUP.md) for detailed setup guide
-- See [QUICKSTART.md](docs/QUICKSTART.md) for quick setup
+**Note:** Currently, the app uses localStorage for data persistence. No backend/database required.
 
 ## Running the Project
 
@@ -177,23 +161,16 @@ src/
 ├── FlexibleScrollDemo.jsx   # Main component with table
 ├── components/
 │   ├── ImageLightbox.jsx    # Image lightbox component
-│   └── MiniMap.jsx          # Map component
+│   ├── AnimatedModal.jsx    # Animated modal component
+│   ├── MiniMap.jsx          # Map component (Leaflet)
+│   └── MarkerColorPicker.jsx # Color picker for map markers
 ├── service/
-│   └── CustomerService.js   # Customer data service
+│   └── CustomerService.js   # Data service (localStorage)
 ├── hooks/
 │   ├── useDeviceDetect.js   # Device detection hook
 │   └── usePWAInstall.js     # PWA installation hook
 ├── main.jsx                 # Entry point
 └── index-clean.css         # Global styles
-
-api/
-├── locations.js            # Locations API endpoint
-├── routes.js              # Routes API endpoint
-└── upload.js              # Image upload API endpoint (NEW!)
-
-prisma/
-├── schema.prisma          # Database schema
-└── seed.js               # Database seeding
 ```
 
 ## Component Overview

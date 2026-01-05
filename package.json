@@ -6,19 +6,11 @@
   "main": "index.js",
   "scripts": {
     "dev": "NODE_OPTIONS='--no-deprecation' vite",
-    "dev:vercel": "NODE_OPTIONS='--no-deprecation' vercel dev",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules/.vite",
     "clean:all": "rm -rf dist node_modules/.vite node_modules && npm install",
-    "rebuild": "npm run clean && npm run build",
-    "db:push": "prisma db push",
-    "db:generate": "prisma generate",
-    "db:studio": "prisma studio",
-    "db:seed": "node prisma/seed.js"
-  },
-  "prisma": {
-    "seed": "node prisma/seed.js"
+    "rebuild": "npm run clean && npm run build"
   },
   "keywords": [
     "react",
@@ -28,11 +20,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@prisma/client": "^5.22.0",
-    "@vercel/blob": "^0.27.0",
-    "dotenv": "^17.2.3",
-    "form-data": "^4.0.0",
-    "formidable": "^3.5.4",
     "framer-motion": "^12.23.26",
     "leaflet": "^1.9.4",
     "lg-thumbnail": "^1.2.1",
@@ -47,7 +34,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
-    "prisma": "^5.22.0",
     "vite": "^5.1.0",
     "vite-plugin-pwa": "^0.19.8",
     "workbox-window": "^7.4.0"

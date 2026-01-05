@@ -1,7 +1,7 @@
 # Automatic QR Code Scanning Feature
 
 ## Implementation Date
-December 26, 2025
+January 5, 2026 (Updated to match Table-grod implementation)
 
 ## Overview
 Enhanced the QR code feature to automatically scan QR codes when the dialog opens in view mode. Users no longer need to manually click a "Scan" button - the scanning happens instantly when they open the QR code dialog.
